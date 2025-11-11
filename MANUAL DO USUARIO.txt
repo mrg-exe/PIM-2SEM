@@ -1,0 +1,107 @@
+==================================================
+Manual do Usuário: Sistema de Gestão Escolar
+==================================================
+
+1. Introdução
+--------------------------------------------------
+Este documento descreve o funcionamento do Sistema de Gestão Escolar, uma aplicação de console (linha de comando) projetada para gerenciar informações acadêmicas. O sistema permite o cadastro e login de professores e alunos, gerenciamento de turmas, registro de aulas, controle de presença, lançamento de atividades e notas.
+
+
+2. Acesso ao Sistema
+--------------------------------------------------
+Ao iniciar o programa, o usuário é apresentado a um menu principal:
+
+    1. Sou Professor: Acessa a área de login do professor.
+    2. Sou Aluno: Acessa a área de login do aluno.
+    3. Registrar novo Professor (restrito): Permite cadastrar um novo professor, mas requer uma senha de administrador.
+    4. Sair: Encerra a aplicação.
+
+
+3. Módulo de Administrador (Registro de Professor)
+--------------------------------------------------
+Esta é uma função restrita, acessada pela opção 3 do menu principal.
+
+* Autenticação: O sistema solicitará uma senha de administrador. (A senha de administrador parece ser "abakadabra").
+* Em caso de falha: O sistema exibirá "[ERRO] Senha de administrador incorreta. Acesso negado.".
+* Em caso de sucesso: O sistema iniciará o fluxo de "--- Registrar Professor ---", solicitando:
+    * Nome
+    * RP (Registro do Professor)
+    * Senha
+
+
+4. Módulo do Professor
+--------------------------------------------------
+
+Acessado pela opção 1 do menu principal.
+
+4.1. Login do Professor
+* O sistema solicitará "RP:" e "Senha:".
+* Em caso de sucesso, exibirá ">>> Login bem-sucedido. Bem-vindo, %s." (onde %s é o nome do professor).
+* Em caso de falha, exibirá "[ERRO] RP ou senha incorretos.".
+
+4.2. Menu Principal (Area do Professor)
+Após o login, o professor tem acesso ao menu "Area do Professor":
+
+    1. Modulo de Cadastro (Alunos/Turmas)
+    2. Modulo de Diario Eletronico
+    3. Modulo de Atividades
+    4. Listar Alunos por Turma
+    0. Logout
+
+4.3. Módulo de Cadastro (Alunos/Turmas)
+Este módulo permite:
+
+* 1. Cadastrar Turma: Solicita um "ID" e "Nome da turma".
+* 2. Cadastrar Aluno: Solicita o "RA" do aluno, "Nome", e o "ID da Turma".
+    * O sistema permite listar as turmas (digitando 'L') ou criar uma nova turma caso o ID não exista.
+* 3. Listar Turmas: Exibe as turmas cadastradas.
+
+4.4. Módulo de Diário Eletrônico
+Este módulo é usado para gerenciamento de aulas e presença:
+
+* 1. Registrar Aula: Solicita o "ID Turma", "Data (YYYY-MM-DD)" e "Conteudo" da aula.
+* 2. Fazer Chamada: Solicita o "ID da Aula" e o "ID da Turma". Em seguida, lista cada aluno cadastrado na turma, permitindo ao professor marcar 'P' (Presente) ou 'A' (Ausente).
+* 3. Consultar Presenca (Aluno): Permite ao professor verificar a frequência de um aluno específico.
+
+4.5. Módulo de Atividades
+Este módulo gerencia avaliações e notas:
+
+* 1. Registrar Atividade: Solicita "ID Turma", "Titulo", "Data de Entrega (YYYY-MM-DD)" e "Descricao".
+* 2. Lancar Nota: Solicita o "RA do aluno", "ID da atividade" e a "Nota (ex: 8.5)".
+* 3. Listar Atividades: Exibe as atividades cadastradas.
+
+4.6. Listar Alunos por Turma
+* Esta opção solicita o "ID da Turma" e exibe uma lista de todos os alunos matriculados nela, mostrando o "RA" e o "Nome".
+
+
+5. Módulo do Aluno
+--------------------------------------------------
+
+Acessado pela opção 2 do menu principal.
+
+5.1. Login do Aluno
+* O sistema solicita o "RA:".
+* Em caso de sucesso, exibirá ">>> Bem-vindo, %s!" (onde %s é o nome do aluno).
+* Em caso de falha, exibirá "[ERRO] RA ou senha incorretos.".
+
+5.2. Menu Principal (Area do Aluno)
+Após o login, o aluno tem acesso ao menu "Area do Aluno":
+
+    1. Consultar Atividades: Lista as atividades registradas para a turma do aluno.
+    2. Consultar Notas: Exibe as notas do aluno nas atividades.
+    3. Consultar Presencas: Exibe o registro de frequência do aluno, incluindo a porcentagem total de presença.
+    0. Logout: Retorna ao menu principal.
+
+
+6. Arquivos de Dados
+--------------------------------------------------
+O programa armazena todas as suas informações em arquivos .csv e .txt no mesmo diretório do executável. Erros em abrir esses arquivos serão reportados pelo sistema. Os arquivos utilizados são:
+
+* professores.db.csv
+* turmas.db.csv
+* alunos.db.csv
+* aulas.db.csv
+* presencas.db.csv
+* atividades.db.csv
+* notas.db.csv
+* atividade_id.txt
